@@ -1,0 +1,78 @@
+[
+  {
+    "title": "Multi-step Math",
+    "prompt": "What is the square root of the sum of the first 10 prime numbers?",
+    "category": "math",
+    "difficulty": "easy",
+    "expected_answer": "10.198",
+    "expected_answer_type": "contains"
+  },
+  {
+    "title": "Current Events Research",
+    "prompt": "Who is the current Secretary-General of the United Nations and when did their term begin?",
+    "category": "research",
+    "difficulty": "easy",
+    "expected_answer": "António Guterres",
+    "expected_answer_type": "contains"
+  },
+  {
+    "title": "Multi-hop Reasoning",
+    "prompt": "What is the population of the country where the company that created the Python programming language is headquartered?",
+    "category": "reasoning",
+    "difficulty": "medium",
+    "expected_answer": "Netherlands",
+    "expected_answer_type": "contains"
+  },
+  {
+    "title": "Code Generation",
+    "prompt": "Write a Python function that checks if a number is a palindrome, then use it to find all palindrome numbers between 100 and 999.",
+    "category": "code",
+    "difficulty": "medium",
+    "expected_answer_type": "open"
+  },
+  {
+    "title": "Complex Research",
+    "prompt": "Compare the GDP per capita of the three largest economies in the world. Which one has grown the most in the last decade?",
+    "category": "research",
+    "difficulty": "hard",
+    "expected_answer_type": "open"
+  },
+  {
+    "title": "Simple Arithmetic",
+    "prompt": "What is 247 * 83 + 1024 / 16?",
+    "category": "math",
+    "difficulty": "easy",
+    "expected_answer": "20565",
+    "expected_answer_type": "contains"
+  },
+  {
+    "title": "Wikipedia Lookup",
+    "prompt": "What year was the Eiffel Tower completed and how tall is it in meters?",
+    "category": "research",
+    "difficulty": "easy",
+    "expected_answer": "1889",
+    "expected_answer_type": "contains"
+  },
+  {
+    "title": "Multi-step Reasoning",
+    "prompt": "If a train travels at 120 km/h for 2.5 hours, then at 80 km/h for 1.75 hours, what is the average speed for the entire journey?",
+    "category": "reasoning",
+    "difficulty": "medium",
+    "expected_answer_type": "open"
+  },
+  {
+    "title": "String Manipulation",
+    "prompt": "How many words are in the first paragraph of the Wikipedia article about Machine Learning?",
+    "category": "multi-step",
+    "difficulty": "medium",
+    "expected_answer_type": "open"
+  },
+  {
+    "title": "Science Question",
+    "prompt": "What is the chemical formula for photosynthesis? Explain each reactant and product.",
+    "category": "reasoning",
+    "difficulty": "easy",
+    "expected_answer": "CO2",
+    "expected_answer_type": "contains"
+  }
+]

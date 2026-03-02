@@ -1,0 +1,55 @@
+services:
+  web:
+    build: .
+    ports:
+      - "5001:5000"
+    env_file: .env
+    depends_on:
+      - db
+      - redis
+    volumes:
+      - ./app:/app/app
+    command: >
+      gunicorn --worker-class eventlet -w 1 -b 0.0.0.0:5000
+      "app:create_app()"
+
+  worker:
+    build: .
+    env_file: .env
+    depends_on:
+      - db
+      - redis
+    command: celery -A app.celery_app worker --loglevel=info --concurrency=6
+
+  beat:
+    build: .
+    env_file: .env
+    depends_on:
+      - redis
+    command: celery -A app.celery_app beat --loglevel=info
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: flowforge
+      POSTGRES_USER: flowforge
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-flowforge_dev}
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - web
+
+volumes:
+  pgdata:
